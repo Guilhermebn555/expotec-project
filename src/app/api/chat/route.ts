@@ -1,7 +1,15 @@
+'use server'
+
 import { NextRequest, NextResponse } from 'next/server'
+import { cookies } from 'next/headers'
 import { config } from 'process'
 
 export async function POST(request: NextRequest) {
+  const cookieStore = cookies();
+  const authToken = cookieStore.get('auth_token');
+  if (!authToken || authToken.value !== process.env.TOKEN_ACESSO) {
+    return NextResponse.json({ error: 'Unauthorized', response: 'Você não fez a validação no site.' }, { status: 401 })
+  }
   
   try {
     const { message, history, config } = await request.json()
