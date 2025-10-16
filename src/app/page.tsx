@@ -1,6 +1,6 @@
 'use client'
 
-import React, { useState, useRef, ChangeEvent, KeyboardEvent, use } from 'react';
+import React, { useState, useRef, ChangeEvent, KeyboardEvent, use, useEffect } from 'react';
 import {
   Box,
   TextField,
@@ -10,7 +10,7 @@ import {
   Alert,
   Snackbar,
 } from '@mui/material';
-import { useRouter } from 'next/navigation'
+import { useRouter } from 'next/navigation';
 
 const PIN_LENGTH = 6; 
 const PIN_INDICES = Array.from({ length: PIN_LENGTH }, (_, i) => i);
@@ -23,6 +23,18 @@ const PinVerificationScreen: React.FC = ({}) => {
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const inputRefs = useRef<Array<HTMLInputElement | null>>(new Array(PIN_LENGTH).fill(null));
 
+  useEffect(() => {
+    const response = fetch('/api/verificar-logado', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+    });
+    response.then(async (res) => {
+      if (res.ok) {
+        router.push('/ai');
+      }
+    });
+  }, []);
+
   const handleChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>, index: number) => {
     const value = e.target.value;
     const newChar = value.length > 0 ? value[value.length - 1].toUpperCase() : '';
@@ -31,7 +43,7 @@ const PinVerificationScreen: React.FC = ({}) => {
         setError("É preciso que o formato corresponda ao exigido."); 
         return;
     }
-    
+
     const newPin = [...pin];
     newPin[index] = newChar;
     setPin(newPin);
