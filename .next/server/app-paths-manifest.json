@@ -1,6 +1,5 @@
 {
-  "/ai/page": "app/ai/page.js",
-  "/api/verificar-codigo/route": "app/api/verificar-codigo/route.js",
   "/page": "app/page.js",
+  "/ai/page": "app/ai/page.js",
   "/api/verificar-logado/route": "app/api/verificar-logado/route.js"
 }
